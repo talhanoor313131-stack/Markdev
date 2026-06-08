@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MarkDev - About Us</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: #191A1F;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #0a1110;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #13ECC8;
+      border-radius: 3px;
+    }
+
+    /* ── Animations ── */
+    @keyframes fade-in-up {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fade-in-down {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-20px) rotate(2deg);
+      }
+    }
+
+    @keyframes slide-up {
+      from {
+        opacity: 0;
+        transform: translateY(60px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float-card {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    @keyframes ping-slow {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      50% {
+        transform: scale(1.4);
+        opacity: 0.4;
+      }
+    }
+
+    @keyframes shimmer {
+      0% {
+        transform: translateX(-100%);
+      }
+
+      100% {
+        transform: translateX(200%);
+      }
+    }
+
+    @keyframes bounce-slow {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-20px);
+      }
+    }
+
+    @keyframes mobile-menu-in {
+      from {
+        opacity: 0;
+        transform: translateY(-16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes counter-pop {
+      0% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.15);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    @keyframes notification-in {
+      from {
+        opacity: 0;
+        transform: translateX(120px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes notification-out {
+      from {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      to {
+        opacity: 0;
+        transform: translateX(120px);
+      }
+    }
+
+    .animate-float {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .animate-float-card {
+      animation: float-card 4s ease-in-out infinite;
+    }
+
+    .animate-bounce-slow {
+      animation: bounce-slow 6s ease-in-out infinite;
+    }
+
+    .animate-fade-in-up {
+      animation: fade-in-up 0.8s ease-out both;
+    }
+
+    .animate-fade-in-down {
+      animation: fade-in-down 0.8s ease-out both;
+    }
+
+    .animate-slide-up {
+      animation: slide-up 0.9s ease-out both;
+    }
+
+    .delay-200 {
+      animation-delay: 0.2s;
+    }
+
+    .delay-400 {
+      animation-delay: 0.4s;
+    }
+
+    .delay-600 {
+      animation-delay: 0.6s;
+    }
+
+    .delay-800 {
+      animation-delay: 0.8s;
+    }
+
+    /* ── Scroll reveal ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Mobile Menu ── */
+    #mobile-menu {
+      display: none;
+      animation: mobile-menu-in 0.3s ease-out;
+    }
+
+    #mobile-menu.open {
+      display: block;
+    }
+
+    /* Hamburger → X */
+    .hamburger-line {
+      transition: all 0.3s ease;
+      transform-origin: center;
+    }
+
+    .menu-open .hamburger-line:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
+    }
+
+    .menu-open .hamburger-line:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    .menu-open .hamburger-line:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
+      width: 28px;
+      align-self: unset;
+    }
+
+    /* ── FAQ accordion ── */
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1), padding 0.3s ease;
+    }
+
+    .faq-answer.open {
+      max-height: 300px;
+      padding-top: 16px;
+    }
+
+    .faq-icon {
+      transition: transform 0.3s ease;
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-item.active {
+      border-color: rgba(19, 236, 200, 0.4) !important;
+    }
+
+    /* ── Interest tags ── */
+    .tag-btn.selected {
+      border-color: #13ECC8;
+      background: rgba(19, 236, 200, 0.1);
+      color: #13ECC8;
+    }
+
+    /* ── Notification toast ── */
+    #toast {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 9999;
+      display: none;
+    }
+
+    #toast.show {
+      display: flex;
+      animation: notification-in 0.4s ease-out;
+    }
+
+    #toast.hide {
+      animation: notification-out 0.4s ease-out forwards;
+    }
+
+    /* ── Form input glow ── */
+    .form-input:focus {
+      border-color: #13ECC8;
+      box-shadow: 0 0 0 1px #13ECC8, 0 0 20px rgba(19, 236, 200, 0.15);
+      outline: none;
+    }
+
+    /* ── Header scroll effect ── */
+    #site-header {
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    #site-header.scrolled {
+      background: rgba(10, 17, 16, 0.95);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(20px);
+    }
+
+    /* ── Button shimmer ── */
+    .btn-shimmer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.6s ease;
+    }
+
+    .btn-shimmer:hover::after {
+      transform: translateX(200%);
+    }
+
+    /* ── Counter number ── */
+    .counter-pop {
+      animation: counter-pop 0.4s ease;
+    }
+
+    /* custom bullet */
+    .nav-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #13ECC8;
+      transform: scale(0);
+      transition: transform 0.25s ease;
+    }
+
+    a:hover .nav-dot {
+      transform: scale(1);
+    }
+  </style>
+</head>
+
+<body class="bg-[#191A1F]">
+
+  <!-- ══════════════════════════════════════════
+     WRAPPER
+═══════════════════════════════════════════ -->
+  <div class="w-[95%] min-h-screen bg-[#0A0A0A] mt-5 mx-auto rounded-2xl overflow-hidden">
+
+    <!-- ══════════════════════════════════════════
+     HEADER
+═══════════════════════════════════════════ -->
+    <header id="site-header" class="w-full sticky top-0 z-[100] border-b border-white/5">
+      <div class="max-w-[1440px] w-[92%] h-[85px] mx-auto flex justify-between items-center">
+
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2 hover:scale-105 transition-transform duration-300">
+          <div class="w-10 h-10 rounded-xl bg-[#13ECC8]/10 border border-[#13ECC8]/30 flex items-center justify-center">
+            <span class="text-[#13ECC8] font-black text-lg">M</span>
+          </div>
+          <span class="text-white font-bold text-xl">Mark<span class="text-[#13ECC8]">Dev</span></span>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden lg:block">
+          <ul class="flex items-center gap-10">
+            <li><a href="/Pages/home.html"
+                class="flex items-center gap-1.5 text-gray-400 hover:text-white font-medium transition-colors duration-300"><span
+                  class="nav-dot"></span>Home</a></li>
+            <li><a href="/Pages/services.html"
+                class="flex items-center gap-1.5 text-gray-400 hover:text-white font-medium transition-colors duration-300"><span
+                  class="nav-dot"></span>Services</a></li>
+            <li><a href="/Pages/about.html"
+                class="relative text-[#13ECC8] font-medium after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-[#13ECC8] after:shadow-[0_0_8px_#13ECC8]">About</a>
+            </li>
+            <li><a href="/Pages/contact.html"
+                class="flex items-center gap-1.5 text-gray-400 hover:text-white font-medium transition-colors duration-300"><span
+                  class="nav-dot"></span>Contact</a></li>
+          </ul>
+        </nav>
+
+        <!-- Buttons -->
+        <div class="flex items-center gap-4">
+          <button id="login-btn"
+            class="hidden md:block text-gray-300 hover:text-[#13ECC8] font-semibold text-sm transition-colors duration-300">Log
+            in</button>
+          <a href="#contact"
+            class="relative overflow-hidden px-6 py-2.5 rounded-full bg-[#13ECC8] text-[#0e1c1a] font-bold text-sm tracking-wide hover:shadow-[0_0_20px_rgba(19,236,200,0.4)] active:scale-95 transition-all duration-300 btn-shimmer">
+            Contact Us
+          </a>
+
+          <!-- Hamburger -->
+          <button id="hamburger" class="lg:hidden flex flex-col justify-center items-center gap-1.5 w-10 h-10">
+            <span class="hamburger-line w-7 h-[2px] bg-white rounded-full block"></span>
+            <span class="hamburger-line w-7 h-[2px] bg-[#13ECC8] rounded-full block"></span>
+            <span class="hamburger-line w-5 h-[2px] bg-white rounded-full self-end block"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="lg:hidden bg-[#0d1a18] border-t border-white/5">
+        <ul class="w-[92%] mx-auto py-6 space-y-2">
+          <li><a href="/Pages/home.html"
+              class="block py-3 px-4 text-gray-300 hover:text-[#13ECC8] hover:bg-white/5 rounded-xl font-medium transition-all">Home</a>
+          </li>
+          <li><a href="/Pages/services.html"
+              class="block py-3 px-4 text-gray-300 hover:text-[#13ECC8] hover:bg-white/5 rounded-xl font-medium transition-all">Services</a>
+          </li>
+          <li><a href="#" class="block py-3 px-4 text-[#13ECC8] bg-[#13ECC8]/5 rounded-xl font-medium">About</a></li>
+          <li><a href="/Pages/contact.html"
+              class="block py-3 px-4 text-gray-300 hover:text-[#13ECC8] hover:bg-white/5 rounded-xl font-medium transition-all">Contact</a>
+          </li>
+          <li class="pt-2">
+            <button class="w-full py-3 px-4 bg-[#13ECC8] text-[#0a1110] rounded-xl font-bold">Contact Us</button>
+          </li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- ══════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════ -->
+    <section
+      class="relative w-full min-h-[65vh] bg-[#0a1110] flex items-center justify-center overflow-hidden py-20 px-4">
+      <div
+        class="absolute top-[-10%] left-[-10%] w-[400px] h-[400px] bg-[#13ECC8]/10 rounded-full blur-[120px] animate-pulse pointer-events-none">
+      </div>
+      <div
+        class="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-[#13ECC8]/5 rounded-full blur-[150px] pointer-events-none">
+      </div>
+
+      <div class="relative z-10 w-full max-w-[1200px] mx-auto flex flex-col items-center text-center">
+
+        <!-- Breadcrumb -->
+        <nav class="mb-8 animate-fade-in-down">
+          <div
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-md">
+            <a href="#" class="text-gray-400 text-xs hover:text-[#13ECC8] transition-colors">Home</a>
+            <span class="text-gray-600 text-[10px]">/</span>
+            <span class="text-[#13ECC8] text-xs font-bold uppercase tracking-wide">About Us</span>
+          </div>
+        </nav>
+
+        <!-- Headline -->
+        <div class="space-y-6 animate-fade-in-up">
+          <h1
+            class="text-[42px] sm:text-[62px] md:text-[82px] lg:text-[100px] text-white font-black leading-[1] tracking-tighter">
+            Creators of <br class="hidden md:block">
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#13ECC8] via-[#13ECC8] to-white">Digital
+              Products</span>
+          </h1>
+          <p class="max-w-[700px] mx-auto text-[16px] md:text-[20px] text-gray-400 leading-relaxed">
+            At <span class="text-white font-semibold">MarkDev</span>, we blend artistic vision with engineering
+            excellence — transforming ambitious ideas into scalable software solutions.
+          </p>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="mt-10 flex flex-wrap justify-center gap-4 animate-fade-in-up delay-400">
+          <button id="hero-cta"
+            class="group relative px-8 py-4 bg-[#13ECC8] text-[#0a1110] font-bold rounded-full overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(19,236,200,0.4)] active:scale-95 btn-shimmer">
+            <span class="relative z-10 flex items-center gap-2">Get Started <i
+                class="fa-solid fa-arrow-right text-sm"></i></span>
+          </button>
+          <button id="vision-btn"
+            class="px-8 py-4 border border-white/10 text-white font-semibold rounded-full hover:bg-white/5 hover:border-[#13ECC8] transition-all duration-300">Our
+            Vision</button>
+        </div>
+
+        <!-- Floating Cards -->
+        <div class="hidden md:block absolute -left-4 lg:left-0 top-1/2 -translate-y-1/2 animate-float">
+          <div class="p-4 bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-[#13ECC8]/20 flex items-center justify-center"><i
+                class="fa-solid fa-code text-[#13ECC8]"></i></div>
+            <div class="text-left">
+              <p class="text-white text-xs font-bold">Innovation</p>
+              <p class="text-gray-500 text-[10px]">Agile Methodology</p>
+            </div>
+          </div>
+        </div>
+        <div class="hidden lg:block absolute right-0 top-1/3 animate-float delay-400">
+          <div class="p-4 bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-[#13ECC8]/20 flex items-center justify-center"><i
+                class="fa-solid fa-rocket text-[#13ECC8]"></i></div>
+            <div class="text-left">
+              <p class="text-white text-xs font-bold">Global Impact</p>
+              <p class="text-gray-500 text-[10px]">50+ Products Launched</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     THE ARCHITECTS
+═══════════════════════════════════════════ -->
+    <section class="relative w-full py-20 lg:py-32 bg-[#0a1110] overflow-hidden">
+      <div
+        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#13ECC8]/5 blur-[120px] rounded-full pointer-events-none">
+      </div>
+      <div class="absolute inset-0 opacity-10 pointer-events-none"
+        style="background-image:radial-gradient(#13ECC8 1px,transparent 1px);background-size:40px 40px"></div>
+
+      <div class="relative z-10 w-[92%] max-w-[1200px] mx-auto">
+        <!-- Heading -->
+        <div class="flex flex-col items-center text-center mb-16 space-y-4 reveal">
+          <div
+            class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#13ECC8]/30 bg-[#13ECC8]/5">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#13ECC8] animate-pulse"></span>
+            <span class="text-[#13ECC8] text-xs font-bold tracking-[0.2em] uppercase">Leadership</span>
+          </div>
+          <h2 class="text-4xl md:text-6xl text-white font-black tracking-tighter">The <span
+              class="text-transparent bg-clip-text bg-gradient-to-r from-[#13ECC8] to-white">Architects</span></h2>
+          <p class="text-gray-400 max-w-lg text-sm md:text-base">The visionary minds bridging the gap between human
+            imagination and machine precision.</p>
+        </div>
+
+        <!-- Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16">
+          <!-- Card 1 -->
+          <div class="group relative reveal delay-200">
+            <div
+              class="absolute -inset-1 bg-gradient-to-r from-[#13ECC8] to-[#0eb49a] rounded-[2.5rem] blur opacity-0 group-hover:opacity-20 transition duration-500">
+             
+            </div>
+            <div
+              class="relative flex flex-col items-center p-8 lg:p-12 rounded-[2.5rem] bg-white/[0.03] border border-white/10 transition-all duration-500 group-hover:-translate-y-4 group-hover:border-[#13ECC8]/50">
+              <div class="relative w-48 h-48 lg:w-56 lg:h-56 mb-8">
+                <div
+                  class="absolute inset-0 rounded-3xl border-2 border-[#13ECC8] rotate-6 group-hover:rotate-12 transition-transform duration-500">
+               
+                </div>
+                <div
+                  class="absolute inset-0 rounded-3xl border border-white/20 -rotate-3 group-hover:-rotate-6 transition-transform duration-500">
+                      
+                </div>
+                <div
+                  class="relative w-full h-full rounded-3xl overflow-hidden bg-[#0e1c1a] border border-white/10 flex items-center justify-center">
+                  <img src="/Assests/Sir-Shahzad.jpg" alt="">
+                  <div
+                    class="w-20 h-20 rounded-full bg-[#13ECC8]/20 border-2 border-[#13ECC8]/40 flex items-center justify-center">
+                    <!-- <i class="fa-solid fa-user text-[#13ECC8] text-3xl"></i> -->
+                    
+                  </div>
+                  <div class="absolute inset-0 bg-gradient-to-t from-[#0a1110]/80 via-transparent to-transparent"></div>
+                </div>
+              </div>
+              <div class="text-center space-y-2">
+                <h3
+                  class="text-2xl lg:text-3xl text-white font-bold tracking-tight group-hover:text-[#13ECC8] transition-colors">
+                  Shahzad Nazar Khan</h3>
+                <p class="text-[#13ECC8] text-sm font-medium uppercase tracking-[0.2em]">Co-Founder & Director</p>
+              </div>
+              <div
+                class="flex items-center gap-4 mt-8 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                <a href="#"
+                  class="social-link w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-white hover:bg-[#13ECC8] hover:text-[#0a1110] transition-all"><i
+                    class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#"
+                  class="social-link w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-white hover:bg-[#13ECC8] hover:text-[#0a1110] transition-all"><i
+                    class="fa-brands fa-twitter"></i></a>
+                <a href="mailto:official@markdev.org"
+                  class="social-link w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-white hover:bg-[#13ECC8] hover:text-[#0a1110] transition-all"><i
+                    class="fa-solid fa-envelope"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="group relative reveal delay-200">
+            <div
+              class="absolute -inset-1 bg-gradient-to-r from-[#13ECC8] to-[#0eb49a] rounded-[2.5rem] blur opacity-0 group-hover:opacity-20 transition duration-500">
+             
+            </div>
+            <div
+              class="relative flex flex-col items-center p-8 lg:p-12 rounded-[2.5rem] bg-white/[0.03] border border-white/10 transition-all duration-500 group-hover:-translate-y-4 group-hover:border-[#13ECC8]/50">
+              <div class="relative w-48 h-48 lg:w-56 lg:h-56 mb-8">
+                <div
+                  class="absolute inset-0 rounded-3xl border-2 border-[#13ECC8] rotate-6 group-hover:rotate-12 transition-transform duration-500">
+               
+                </div>
+                <div
+                  class="absolute inset-0 rounded-3xl border border-white/20 -rotate-3 group-hover:-rotate-6 transition-transform duration-500">
+                      
+                </div>
+                <div
+                  class="relative w-full h-full rounded-3xl overflow-hidden bg-[#0e1c1a] border border-white/10 flex items-center justify-center">
+                  <img src="/Assests/Sir-Salman.jpg" alt="">
+                  <div
+                    class="w-20 h-20 rounded-full bg-[#13ECC8]/20 border-2 border-[#13ECC8]/40 flex items-center justify-center">
+                    <!-- <i class="fa-solid fa-user text-[#13ECC8] text-3xl"></i> -->
+                    
+                  </div>
+                  <div class="absolute inset-0 bg-gradient-to-t from-[#0a1110]/80 via-transparent to-transparent"></div>
+                </div>
+              </div>
+              <div class="text-center space-y-2">
+                <h3
+                  class="text-2xl lg:text-3xl text-white font-bold tracking-tight group-hover:text-[#13ECC8] transition-colors">
+                  Salman Ahmed</h3>
+                <p class="text-[#13ECC8] text-sm font-medium uppercase tracking-[0.2em]">Co-Founder & Director</p>
+              </div>
+              <div
+                class="flex items-center gap-4 mt-8 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                <a href="#"
+                  class="social-link w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-white hover:bg-[#13ECC8] hover:text-[#0a1110] transition-all"><i
+                    class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#"
+                  class="social-link w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-white hover:bg-[#13ECC8] hover:text-[#0a1110] transition-all"><i
+                    class="fa-brands fa-twitter"></i></a>
+                <a href="mailto:official@markdev.org"
+                  class="social-link w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-white hover:bg-[#13ECC8] hover:text-[#0a1110] transition-all"><i
+                    class="fa-solid fa-envelope"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     WONDERFUL EXPERIENCE
+═══════════════════════════════════════════ -->
+    <section class="relative w-full py-20 overflow-hidden bg-[#0a1110]">
+      <div
+        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#13ECC8]/5 blur-[120px] rounded-full pointer-events-none">
+      </div>
+      <div class="relative z-10 w-[92%] md:w-[88%] max-w-[1400px] mx-auto">
+        <div class="text-center mb-16 space-y-4 reveal">
+          <h1 class="text-3xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight tracking-tighter">
+            No need to wonder. <br>Working with us is
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#13ECC8] to-[#0eb49a]"> wonderful.</span>
+          </h1>
+          <p class="text-gray-400 max-w-2xl mx-auto text-sm md:text-base">We've refined our process to ensure every
+            project is built by the best minds, delivered on your timeline.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-10">
+          <div
+            class="feature-card group relative p-8 rounded-[2rem] bg-white/[0.03] border border-white/10 backdrop-blur-xl transition-all duration-500 hover:-translate-y-2 hover:border-[#13ECC8]/50 hover:shadow-[0_10px_40px_-10px_rgba(19,236,200,0.2)] cursor-pointer reveal">
+            <div class="flex items-start gap-6">
+              <div
+                class="flex-shrink-0 w-12 h-12 rounded-xl bg-[#13ECC8]/10 flex items-center justify-center border border-[#13ECC8]/20 group-hover:bg-[#13ECC8] group-hover:scale-110 transition-all duration-500">
+                <i class="fa-solid fa-user-check text-[#13ECC8] group-hover:text-[#0a1110] transition-colors"></i>
+              </div>
+              <div class="space-y-2">
+                <h2
+                  class="text-xl md:text-2xl text-white font-bold tracking-tight group-hover:text-[#13ECC8] transition-colors">
+                  The right people</h2>
+                <p class="text-gray-400 leading-relaxed text-sm md:text-base">Our rigorous hiring process ensures only
+                  rock-solid, skilled candidates make it through to your project team.</p>
+              </div>
+            </div>
+          </div>
+          <div
+            class="feature-card group relative p-8 rounded-[2rem] bg-white/[0.03] border border-white/10 backdrop-blur-xl transition-all duration-500 hover:-translate-y-2 hover:border-[#13ECC8]/50 hover:shadow-[0_10px_40px_-10px_rgba(19,236,200,0.2)] cursor-pointer reveal delay-200">
+            <div class="flex items-start gap-6">
+              <div
+                class="flex-shrink-0 w-12 h-12 rounded-xl bg-[#13ECC8]/10 flex items-center justify-center border border-[#13ECC8]/20 group-hover:bg-[#13ECC8] group-hover:scale-110 transition-all duration-500">
+                <i class="fa-solid fa-users-gear text-[#13ECC8] group-hover:text-[#0a1110] transition-colors"></i>
+              </div>
+              <div class="space-y-2">
+                <h2
+                  class="text-xl md:text-2xl text-white font-bold tracking-tight group-hover:text-[#13ECC8] transition-colors">
+                  The right team</h2>
+                <p class="text-gray-400 leading-relaxed text-sm md:text-base">From solo engineers to multi-team
+                  engagements. We provide flexible project management tailored to your needs.</p>
+              </div>
+            </div>
+          </div>
+          <div
+            class="feature-card group relative p-8 rounded-[2rem] bg-white/[0.03] border border-white/10 backdrop-blur-xl transition-all duration-500 hover:-translate-y-2 hover:border-[#13ECC8]/50 hover:shadow-[0_10px_40px_-10px_rgba(19,236,200,0.2)] cursor-pointer reveal delay-400">
+            <div class="flex items-start gap-6">
+              <div
+                class="flex-shrink-0 w-12 h-12 rounded-xl bg-[#13ECC8]/10 flex items-center justify-center border border-[#13ECC8]/20 group-hover:bg-[#13ECC8] group-hover:scale-110 transition-all duration-500">
+                <i class="fa-solid fa-earth-americas text-[#13ECC8] group-hover:text-[#0a1110] transition-colors"></i>
+              </div>
+              <div class="space-y-2">
+                <h2
+                  class="text-xl md:text-2xl text-white font-bold tracking-tight group-hover:text-[#13ECC8] transition-colors">
+                  The right place</h2>
+                <p class="text-gray-400 leading-relaxed text-sm md:text-base">Our teams are online when you are. We
+                  prioritize clear communication and seamless timezone integration.</p>
+              </div>
+            </div>
+          </div>
+          <div
+            class="feature-card group relative p-8 rounded-[2rem] bg-white/[0.03] border border-white/10 backdrop-blur-xl transition-all duration-500 hover:-translate-y-2 hover:border-[#13ECC8]/50 hover:shadow-[0_10px_40px_-10px_rgba(19,236,200,0.2)] cursor-pointer reveal delay-600">
+            <div class="flex items-start gap-6">
+              <div
+                class="flex-shrink-0 w-12 h-12 rounded-xl bg-[#13ECC8]/10 flex items-center justify-center border border-[#13ECC8]/20 group-hover:bg-[#13ECC8] group-hover:scale-110 transition-all duration-500">
+                <i
+                  class="fa-solid fa-clock-rotate-left text-[#13ECC8] group-hover:text-[#0a1110] transition-colors"></i>
+              </div>
+              <div class="space-y-2">
+                <h2
+                  class="text-xl md:text-2xl text-white font-bold tracking-tight group-hover:text-[#13ECC8] transition-colors">
+                  The right time</h2>
+                <p class="text-gray-400 leading-relaxed text-sm md:text-base">Rapid deployment that starts when you need
+                  it. Scale up or down with ease as your business evolves.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     STATS / IMPACT
+═══════════════════════════════════════════ -->
+    <section id="stats-section" class="relative w-[92%] md:w-[88%] mx-auto py-16 lg:py-24 overflow-hidden">
+      <div
+        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-[#13ECC8]/5 blur-[120px] rounded-full pointer-events-none -z-10">
+      </div>
+
+      <div class="flex flex-col items-center lg:items-start mb-12 reveal">
+        <div
+          class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#13ECC8]/30 bg-[#13ECC8]/5 backdrop-blur-md">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#13ECC8] opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-[#13ECC8]"></span>
+          </span>
+          <span class="text-[#13ECC8] text-[12px] font-bold uppercase tracking-[0.3em]">Our Impact</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
+        <div
+          class="stat-card group relative p-6 md:p-8 rounded-3xl bg-white/[0.03] border border-white/10 backdrop-blur-xl transition-all duration-500 hover:-translate-y-2 hover:border-[#13ECC8]/50 hover:shadow-[0_10px_40px_-10px_rgba(19,236,200,0.2)] reveal">
+          <div class="flex flex-col items-center lg:items-start space-y-4">
+            <div
+              class="w-12 h-12 rounded-xl bg-[#13ECC8]/10 flex items-center justify-center border border-[#13ECC8]/20 group-hover:scale-110 group-hover:bg-[#13ECC8] transition-all duration-500">
+              <i class="fa-solid fa-microchip text-[#13ECC8] group-hover:text-[#0a1110] transition-colors"></i>
+            </div>
+            <div>
+              <p class="text-[35px] md:text-[50px] font-black text-white leading-none tracking-tighter">
+                <span class="counter" data-target="50" data-suffix="+">0</span>
+              </p>
+              <p
+                class="text-gray-400 text-xs md:text-sm font-medium uppercase tracking-widest mt-2 group-hover:text-[#13ECC8] transition-colors">
+                Tech Experts</p>
+            </div>
+          </div>
+        </div>
+        <div
+          class="stat-card group relative p-6 md:p-8 rounded-3xl bg-white/[0.03] border border-white/10 backdrop-blur-xl transition-all duration-500 hover:-translate-y-2 hover:border-[#13ECC8]/50 hover:shadow-[0_10px_40px_-10px_rgba(19,236,200,0.2)] reveal delay-200">
+          <div class="flex flex-col items-center lg:items-start space-y-4">
+            <div
+              class="w-12 h-12 rounded-xl bg-[#13ECC8]/10 flex items-center justify-center border border-[#13ECC8]/20 group-hover:scale-110 group-hover:bg-[#13ECC8] transition-all duration-500">
+              <i class="fa-solid fa-face-smile text-[#13ECC8] group-hover:text-[#0a1110] transition-colors"></i>
+            </div>
+            <div>
+              <p class="text-[35px] md:text-[50px] font-black text-white leading-none tracking-tighter">
+                <span class="counter" data-target="5000" data-suffix="k+">0</span>
+              </p>
+              <p
+                class="text-gray-400 text-xs md:text-sm font-medium uppercase tracking-widest mt-2 group-hover:text-[#13ECC8] transition-colors">
+                Happy Clients</p>
+            </div>
+          </div>
+        </div>
+        <div
+          class="stat-card group relative p-6 md:p-8 rounded-3xl bg-white/[0.03] border border-white/10 backdrop-blur-xl transition-all duration-500 hover:-translate-y-2 hover:border-[#13ECC8]/50 hover:shadow-[0_10px_40px_-10px_rgba(19,236,200,0.2)] reveal delay-400">
+          <div class="flex flex-col items-center lg:items-start space-y-4">
+            <div
+              class="w-12 h-12 rounded-xl bg-[#13ECC8]/10 flex items-center justify-center border border-[#13ECC8]/20 group-hover:scale-110 group-hover:bg-[#13ECC8] transition-all duration-500">
+              <i class="fa-solid fa-rocket text-[#13ECC8] group-hover:text-[#0a1110] transition-colors"></i>
+            </div>
+            <div>
+              <p class="text-[35px] md:text-[50px] font-black text-white leading-none tracking-tighter">
+                <span class="counter" data-target="1000" data-suffix="+">0</span>
+              </p>
+              <p
+                class="text-gray-400 text-xs md:text-sm font-medium uppercase tracking-widest mt-2 group-hover:text-[#13ECC8] transition-colors">
+                Projects Done</p>
+            </div>
+          </div>
+        </div>
+        <div
+          class="stat-card group relative p-6 md:p-8 rounded-3xl bg-white/[0.03] border border-white/10 backdrop-blur-xl transition-all duration-500 hover:-translate-y-2 hover:border-[#13ECC8]/50 hover:shadow-[0_10px_40px_-10px_rgba(19,236,200,0.2)] reveal delay-600">
+          <div class="flex flex-col items-center lg:items-start space-y-4">
+            <div
+              class="w-12 h-12 rounded-xl bg-[#13ECC8]/10 flex items-center justify-center border border-[#13ECC8]/20 group-hover:scale-110 group-hover:bg-[#13ECC8] transition-all duration-500">
+              <i class="fa-solid fa-star text-[#13ECC8] group-hover:text-[#0a1110] transition-colors"></i>
+            </div>
+            <div>
+              <p class="text-[35px] md:text-[50px] font-black text-white leading-none tracking-tighter">
+                <span class="counter" data-target="500" data-suffix="+">0</span>
+              </p>
+              <p
+                class="text-gray-400 text-xs md:text-sm font-medium uppercase tracking-widest mt-2 group-hover:text-[#13ECC8] transition-colors">
+                5-Star Reviews</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     CAREERS CTA
+═══════════════════════════════════════════ -->
+    <section class="relative w-full py-20 lg:py-32 overflow-hidden bg-[#0a1110]">
+      <div
+        class="absolute top-[-10%] left-[-5%] w-[400px] h-[400px] bg-[#13ECC8]/10 rounded-full blur-[120px] animate-pulse pointer-events-none">
+      </div>
+      <div
+        class="absolute bottom-[-10%] right-[-5%] w-[400px] h-[400px] bg-[#13ECC8]/5 rounded-full blur-[120px] pointer-events-none">
+      </div>
+      <div class="absolute inset-0 opacity-[0.03] pointer-events-none"
+        style="background-image:radial-gradient(#13ECC8 1px,transparent 1px);background-size:40px 40px"></div>
+
+      <div class="relative z-10 w-[90%] md:w-[88%] max-w-[1400px] mx-auto">
+        <div
+          class="relative w-full lg:h-[520px] rounded-[3rem] bg-white/[0.02] border border-white/10 backdrop-blur-2xl flex flex-col justify-center items-center py-16 px-6 overflow-hidden shadow-2xl hover:border-[#13ECC8]/30 transition-colors duration-700 reveal">
+          <div
+            class="absolute inset-0 bg-gradient-to-tr from-[#13ECC8]/5 via-transparent to-transparent pointer-events-none">
+          </div>
+
+          <div class="flex items-center gap-3 mb-8">
+            <span class="w-12 h-[1px] bg-[#13ECC8]/50"></span>
+            <p class="uppercase text-[#13ECC8] text-xs md:text-sm tracking-[0.4em] font-black">Careers</p>
+            <span class="w-12 h-[1px] bg-[#13ECC8]/50"></span>
+          </div>
+
+          <h2
+            class="text-[32px] md:text-[52px] lg:text-[68px] font-black text-center leading-[1.1] tracking-tighter text-white max-w-[900px]">
+            Ready to take the <br>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#13ECC8] via-[#13ECC8] to-white">next
+              step</span> with us?
+          </h2>
+
+          <p class="mt-6 text-gray-400 text-center text-sm md:text-lg max-w-xl font-medium">Whether you're looking to
+            launch a game-changing product or join our elite team of engineers, the journey starts here.</p>
+
+          <div class="mt-12">
+            <a href="#contact"
+              class="group relative inline-flex items-center gap-3 px-10 py-5 bg-[#13ECC8] text-[#0a1110] font-black rounded-2xl overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-[0_0_40px_rgba(19,236,200,0.5)] btn-shimmer">
+              <span class="relative z-10 uppercase tracking-[0.1em] text-sm md:text-base">Start a Project</span>
+              <i class="fa-solid fa-arrow-right-long relative z-10 transition-transform group-hover:translate-x-2"></i>
+            </a>
+            <p class="text-center text-gray-600 text-[11px] mt-4 font-bold uppercase tracking-widest">Response time:
+              <span class="text-[#13ECC8]">Under 24 Hours</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     FAQ
+═══════════════════════════════════════════ -->
+    <section class="relative w-full py-20 lg:py-32 bg-[#0a1110] overflow-hidden">
+      <div
+        class="absolute top-0 left-[-10%] w-[500px] h-[500px] bg-[#13ECC8]/5 blur-[120px] rounded-full pointer-events-none">
+      </div>
+      <div
+        class="absolute bottom-[-10%] right-[-10%] w-[400px] h-[400px] bg-[#13ECC8]/5 blur-[100px] rounded-full pointer-events-none">
+      </div>
+
+      <div class="relative z-10 w-[90%] md:w-[88%] max-w-[1400px] mx-auto">
+        <div class="flex flex-col items-center lg:items-start space-y-4 mb-16 lg:mb-24 reveal">
+          <div
+            class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#13ECC8]/30 bg-[#13ECC8]/5">
+            <span class="w-2 h-2 rounded-full bg-[#13ECC8] animate-pulse"></span>
+            <span class="text-[#13ECC8] text-xs font-bold tracking-[0.3em] uppercase">Information Hub</span>
+          </div>
+          <h2
+            class="text-[36px] md:text-[52px] lg:text-[68px] font-black leading-[1.1] tracking-tighter text-white text-center lg:text-left">
+            Frequently <br class="hidden md:block">
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#13ECC8] to-[#0eb49a]">Asked
+              Questions</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10">
+          <!-- Column 1 -->
+          <div class="space-y-6">
+            <div
+              class="faq-item group relative p-6 md:p-8 rounded-3xl bg-white/[0.03] border border-white/10 backdrop-blur-xl transition-all duration-300 hover:shadow-[0_10px_40px_-10px_rgba(19,236,200,0.15)] cursor-pointer reveal">
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex gap-4 lg:gap-6">
+                  <i
+                    class="fa-solid fa-shield-halved text-[#13ECC8] mt-1 text-xl opacity-60 group-hover:opacity-100 transition-opacity"></i>
+                  <p class="text-[17px] md:text-[20px] font-bold text-white tracking-tight leading-snug">How does
+                    MarkDev ensure the security of my project?</p>
+                </div>
+                <div
+                  class="w-10 h-10 flex-shrink-0 rounded-full bg-[#13ECC8]/10 border border-[#13ECC8]/20 flex items-center justify-center transition-all duration-300">
+                  <i class="fa-solid fa-plus text-[#13ECC8] faq-icon transition-transform duration-300"></i>
+                </div>
+              </div>
+              <div class="faq-answer text-gray-400 text-sm leading-relaxed pl-10">
+                We follow industry-standard security practices including end-to-end encryption, secure code reviews, NDA
+                agreements, and regular penetration testing. All data is handled with strict confidentiality.
+              </div>
+            </div>
+
+            <div
+              class="faq-item group relative p-6 md:p-8 rounded-3xl bg-white/[0.03] border border-white/10 backdrop-blur-xl transition-all duration-300 hover:shadow-[0_10px_40px_-10px_rgba(19,236,200,0.15)] cursor-pointer reveal delay-200">
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex gap-4 lg:gap-6">
+                  <i
+                    class="fa-solid fa-microchip text-[#13ECC8] mt-1 text-xl opacity-60 group-hover:opacity-100 transition-opacity"></i>
+                  <p class="text-[17px] md:text-[20px] font-bold text-white tracking-tight leading-snug">How does
+                    MarkDev stay updated with latest tech?</p>
+                </div>
+                <div
+                  class="w-10 h-10 flex-shrink-0 rounded-full bg-[#13ECC8]/10 border border-[#13ECC8]/20 flex items-center justify-center transition-all duration-300">
+                  <i class="fa-solid fa-plus text-[#13ECC8] faq-icon transition-transform duration-300"></i>
+                </div>
+              </div>
+              <div class="faq-answer text-gray-400 text-sm leading-relaxed pl-10">
+                Our team dedicates time to continuous learning — internal workshops, tech conferences, open-source
+                contributions, and a mandatory monthly "Skill Sprint" to adopt emerging frameworks and tools.
+              </div>
+            </div>
+
+            <div
+              class="faq-item group relative p-6 md:p-8 rounded-3xl bg-white/[0.03] border border-white/10 backdrop-blur-xl transition-all duration-300 hover:shadow-[0_10px_40px_-10px_rgba(19,236,200,0.15)] cursor-pointer reveal delay-400">
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex gap-4 lg:gap-6">
+                  <i
+                    class="fa-solid fa-paper-plane text-[#13ECC8] mt-1 text-xl opacity-60 group-hover:opacity-100 transition-opacity"></i>
+                  <p class="text-[17px] md:text-[20px] font-bold text-white tracking-tight leading-snug">How can I
+                    contact MarkDev for services?</p>
+                </div>
+                <div
+                  class="w-10 h-10 flex-shrink-0 rounded-full bg-[#13ECC8]/10 border border-[#13ECC8]/20 flex items-center justify-center transition-all duration-300">
+                  <i class="fa-solid fa-plus text-[#13ECC8] faq-icon transition-transform duration-300"></i>
+                </div>
+              </div>
+              <div class="faq-answer text-gray-400 text-sm leading-relaxed pl-10">
+                You can reach us via the contact form below, email at official@markdev.org, WhatsApp at +92 306 8766365,
+                or by booking a free discovery call directly through our website.
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 2 -->
+          <div class="space-y-6">
+            <div
+              class="faq-item group relative p-6 md:p-8 rounded-3xl bg-white/[0.03] border border-white/10 backdrop-blur-xl transition-all duration-300 hover:shadow-[0_10px_40px_-10px_rgba(19,236,200,0.15)] cursor-pointer reveal">
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex gap-4 lg:gap-6">
+                  <i
+                    class="fa-solid fa-hand-holding-heart text-[#13ECC8] mt-1 text-xl opacity-60 group-hover:opacity-100 transition-opacity"></i>
+                  <p class="text-[17px] md:text-[20px] font-bold text-white tracking-tight leading-snug">Does MarkDev
+                    provide ongoing project support?</p>
+                </div>
+                <div
+                  class="w-10 h-10 flex-shrink-0 rounded-full bg-[#13ECC8]/10 border border-[#13ECC8]/20 flex items-center justify-center transition-all duration-300">
+                  <i class="fa-solid fa-plus text-[#13ECC8] faq-icon transition-transform duration-300"></i>
+                </div>
+              </div>
+              <div class="faq-answer text-gray-400 text-sm leading-relaxed pl-10">
+                Absolutely. We offer tiered maintenance & support plans — from bug fixes and updates to full-scale
+                ongoing development retainers. Your product won't be abandoned post-launch.
+              </div>
+            </div>
+
+            <div
+              class="faq-item group relative p-6 md:p-8 rounded-3xl bg-white/[0.03] border border-white/10 backdrop-blur-xl transition-all duration-300 hover:shadow-[0_10px_40px_-10px_rgba(19,236,200,0.15)] cursor-pointer reveal delay-200">
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex gap-4 lg:gap-6">
+                  <i
+                    class="fa-solid fa-coins text-[#13ECC8] mt-1 text-xl opacity-60 group-hover:opacity-100 transition-opacity"></i>
+                  <p class="text-[17px] md:text-[20px] font-bold text-white tracking-tight leading-snug">What is the
+                    minimum cost for app development?</p>
+                </div>
+                <div
+                  class="w-10 h-10 flex-shrink-0 rounded-full bg-[#13ECC8]/10 border border-[#13ECC8]/20 flex items-center justify-center transition-all duration-300">
+                  <i class="fa-solid fa-plus text-[#13ECC8] faq-icon transition-transform duration-300"></i>
+                </div>
+              </div>
+              <div class="faq-answer text-gray-400 text-sm leading-relaxed pl-10">
+                Project costs vary based on complexity, timeline, and tech stack. A basic MVP typically starts from
+                $1,500. We provide a free consultation and detailed quote before any commitment.
+              </div>
+            </div>
+
+            <div
+              class="faq-item group relative p-6 md:p-8 rounded-3xl bg-white/[0.03] border border-white/10 backdrop-blur-xl transition-all duration-300 hover:shadow-[0_10px_40px_-10px_rgba(19,236,200,0.15)] cursor-pointer reveal delay-400">
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex gap-4 lg:gap-6">
+                  <i
+                    class="fa-solid fa-dna text-[#13ECC8] mt-1 text-xl opacity-60 group-hover:opacity-100 transition-opacity"></i>
+                  <p class="text-[17px] md:text-[20px] font-bold text-white tracking-tight leading-snug">What makes
+                    MarkDev different from others?</p>
+                </div>
+                <div
+                  class="w-10 h-10 flex-shrink-0 rounded-full bg-[#13ECC8]/10 border border-[#13ECC8]/20 flex items-center justify-center transition-all duration-300">
+                  <i class="fa-solid fa-plus text-[#13ECC8] faq-icon transition-transform duration-300"></i>
+                </div>
+              </div>
+              <div class="faq-answer text-gray-400 text-sm leading-relaxed pl-10">
+                We combine strategic thinking with technical execution. Unlike agencies that outsource, every developer
+                at MarkDev is in-house. We're invested in your success, not just your invoice.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-16 text-center lg:text-left">
+          <p class="text-gray-500 font-medium">Still have questions?
+            <a href="#contact"
+              class="text-[#13ECC8] border-b border-[#13ECC8]/30 hover:border-[#13ECC8] transition-all ml-1">Contact our
+              support team</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     CONTACT / FORM
+═══════════════════════════════════════════ -->
+    <section id="contact" class="relative w-full py-20 lg:py-32 bg-[#0a1110] overflow-hidden">
+      <div
+        class="absolute top-1/2 left-0 w-[600px] h-[600px] bg-[#13ECC8]/5 blur-[120px] rounded-full pointer-events-none">
+      </div>
+      <div
+        class="absolute -bottom-20 -right-20 w-[400px] h-[400px] bg-[#13ECC8]/5 blur-[100px] rounded-full pointer-events-none">
+      </div>
+
+      <div class="w-[92%] max-w-[1400px] mx-auto">
+        <div
+          class="relative w-full bg-white/[0.02] backdrop-blur-2xl border border-white/10 rounded-[2.5rem] lg:rounded-[4rem] p-8 md:p-16 lg:p-24 overflow-hidden shadow-2xl reveal">
+          <div
+            class="absolute top-0 right-0 w-full h-full bg-gradient-to-br from-[#13ECC8]/5 to-transparent pointer-events-none">
+          </div>
+
+          <div class="relative z-10 flex flex-col lg:flex-row justify-between gap-16 lg:gap-24">
+            <!-- Left -->
+            <div class="w-full lg:w-[40%] flex flex-col justify-between">
+              <div class="space-y-6">
+                <div
+                  class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#13ECC8]/30 bg-[#13ECC8]/10">
+                  <span class="text-[#13ECC8] text-[12px] font-black uppercase tracking-[0.3em]">We're Explorers</span>
+                </div>
+                <h2
+                  class="text-[36px] md:text-[50px] lg:text-[60px] text-white font-black leading-[1] tracking-tighter">
+                  Ready to take the <br>
+                  <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#13ECC8] to-white">next step</span>
+                  with us?
+                </h2>
+                <p class="text-gray-400 text-lg font-medium max-w-sm">Let's bridge the gap between your vision and a
+                  digital masterpiece.</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-6 mt-12">
+                <a href="mailto:official@markdev.org" class="group flex items-center gap-4">
+                  <div
+                    class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-[#13ECC8] transition-colors">
+                    <i class="fa-solid fa-envelope text-[#13ECC8]"></i>
+                  </div>
+                  <div>
+                    <p class="text-[11px] text-[#13ECC8] uppercase font-bold tracking-widest">Email Us</p>
+                    <p class="text-white font-bold hover:text-[#13ECC8] transition-colors">official@markdev.org</p>
+                  </div>
+                </a>
+                <a href="tel:+923068766365" class="group flex items-center gap-4">
+                  <div
+                    class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-[#13ECC8] transition-colors">
+                    <i class="fa-solid fa-phone text-[#13ECC8]"></i>
+                  </div>
+                  <div>
+                    <p class="text-[11px] text-[#13ECC8] uppercase font-bold tracking-widest">Call Anytime</p>
+                    <p class="text-white font-bold hover:text-[#13ECC8] transition-colors">+92 306 8766365</p>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right: Form -->
+            <div class="w-full lg:w-[55%]">
+              <form id="contact-form" class="space-y-8" novalidate>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div class="space-y-2">
+                    <label class="text-gray-400 text-xs font-bold uppercase tracking-widest ml-1">Your Name *</label>
+                    <input id="f-name" type="text" placeholder="e.g. Evan Parker"
+                      class="form-input w-full h-14 px-6 bg-white/5 border border-white/10 rounded-2xl text-white placeholder:text-gray-600 transition-all">
+                    <p class="field-error text-red-400 text-xs ml-1 hidden">Name is required.</p>
+                  </div>
+                  <div class="space-y-2">
+                    <label class="text-gray-400 text-xs font-bold uppercase tracking-widest ml-1">Company</label>
+                    <input id="f-company" type="text" placeholder="e.g. Microsoft"
+                      class="form-input w-full h-14 px-6 bg-white/5 border border-white/10 rounded-2xl text-white placeholder:text-gray-600 transition-all">
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div class="space-y-2">
+                    <label class="text-gray-400 text-xs font-bold uppercase tracking-widest ml-1">Email Address
+                      *</label>
+                    <input id="f-email" type="email" placeholder="evan@company.com"
+                      class="form-input w-full h-14 px-6 bg-white/5 border border-white/10 rounded-2xl text-white placeholder:text-gray-600 transition-all">
+                    <p class="field-error text-red-400 text-xs ml-1 hidden">Valid email is required.</p>
+                  </div>
+                  <div class="space-y-2">
+                    <label class="text-gray-400 text-xs font-bold uppercase tracking-widest ml-1">Phone Number *</label>
+                    <input id="f-phone" type="tel" placeholder="+92 3XX XXXXXXX"
+                      class="form-input w-full h-14 px-6 bg-white/5 border border-white/10 rounded-2xl text-white placeholder:text-gray-600 transition-all">
+                    <p class="field-error text-red-400 text-xs ml-1 hidden">Phone number is required.</p>
+                  </div>
+                </div>
+
+                <!-- Interest Tags -->
+                <div class="space-y-4">
+                  <p class="text-white font-bold text-sm tracking-wide">I'm interested in...</p>
+                  <div class="flex flex-wrap gap-3" id="tag-container">
+                    <button type="button"
+                      class="tag-btn px-5 py-2.5 rounded-full border border-white/10 bg-white/5 text-gray-400 text-sm font-medium transition-all duration-300"
+                      data-value="Web Design">Web Design</button>
+                    <button type="button"
+                      class="tag-btn px-5 py-2.5 rounded-full border border-white/10 bg-white/5 text-gray-400 text-sm font-medium transition-all duration-300"
+                      data-value="App Development">App Development</button>
+                    <button type="button"
+                      class="tag-btn px-5 py-2.5 rounded-full border border-white/10 bg-white/5 text-gray-400 text-sm font-medium transition-all duration-300"
+                      data-value="MERN Stack">MERN Stack</button>
+                    <button type="button"
+                      class="tag-btn px-5 py-2.5 rounded-full border border-white/10 bg-white/5 text-gray-400 text-sm font-medium transition-all duration-300"
+                      data-value="Shopify">Shopify</button>
+                    <button type="button"
+                      class="tag-btn px-5 py-2.5 rounded-full border border-white/10 bg-white/5 text-gray-400 text-sm font-medium transition-all duration-300"
+                      data-value="SEO / Marketing">SEO / Marketing</button>
+                  </div>
+                </div>
+
+                <!-- Message -->
+                <div class="space-y-2">
+                  <label class="text-gray-400 text-xs font-bold uppercase tracking-widest ml-1">Project Details
+                    *</label>
+                  <textarea id="f-message" placeholder="Tell us about your goals..."
+                    class="form-input w-full h-32 p-6 bg-white/5 border border-white/10 rounded-3xl text-white placeholder:text-gray-600 transition-all resize-none"></textarea>
+                  <p class="field-error text-red-400 text-xs ml-1 hidden">Please describe your project.</p>
+                </div>
+
+                <div class="pt-4">
+                  <button type="submit" id="submit-btn"
+                    class="group relative w-full h-16 bg-[#13ECC8] text-[#0a1110] font-black rounded-2xl overflow-hidden shadow-[0_0_30px_rgba(19,236,200,0.2)] hover:shadow-[0_0_40px_rgba(19,236,200,0.4)] transition-all duration-500 active:scale-[0.98] btn-shimmer">
+                    <div id="btn-default"
+                      class="relative z-10 flex items-center justify-center gap-3 text-lg uppercase tracking-widest">
+                      Send via WhatsApp <i class="fa-brands fa-whatsapp text-2xl"></i>
+                    </div>
+                    <div id="btn-loading" class="hidden relative z-10 flex items-center justify-center gap-3 text-lg">
+                      <svg class="animate-spin w-6 h-6" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4">
+                        </circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path>
+                      </svg>
+                      Sending...
+                    </div>
+                  </button>
+                  <p class="text-center text-gray-500 text-[11px] mt-4 font-medium uppercase tracking-widest">Instant
+                    Response • End-to-End Encryption</p>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════ -->
+    <footer class="relative w-full bg-[#0a1110] pt-20 overflow-hidden">
+      <div
+        class="absolute bottom-[-10%] right-[-5%] w-[600px] h-[600px] bg-[#13ECC8]/5 blur-[150px] rounded-full pointer-events-none">
+      </div>
+      <div
+        class="absolute top-0 left-[-5%] w-[400px] h-[400px] bg-[#13ECC8]/5 blur-[120px] rounded-full pointer-events-none">
+      </div>
+
+      <div class="relative z-10 w-[90%] max-w-[1200px] mx-auto text-center py-20 lg:py-28 reveal">
+        <div
+          class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#13ECC8]/20 bg-[#13ECC8]/5 mb-8">
+          <span class="text-[#13ECC8] text-xs font-bold tracking-[0.3em] uppercase">Next Step</span>
+        </div>
+        <h2
+          class="text-[42px] md:text-[70px] lg:text-[100px] text-white font-black leading-[0.9] tracking-tighter mb-6">
+          Let's create <br>something <br>
+          <span
+            class="text-transparent bg-clip-text bg-gradient-to-r from-[#13ECC8] via-[#0eb49a] to-white">extraordinary.</span>
+        </h2>
+        <p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-12">Ready to transform your ideas into a digital
+          powerhouse? Our team is standing by to help you scale.</p>
+
+        <a href="#contact"
+          class="group relative inline-flex items-center gap-3 px-12 py-5 bg-[#13ECC8] text-[#0a1110] font-black rounded-full transition-all duration-300 hover:scale-105 hover:shadow-[0_0_40px_rgba(19,236,200,0.4)] overflow-hidden btn-shimmer">
+          <span class="relative z-10 flex items-center gap-3 text-lg uppercase tracking-widest">
+            Start Your Project <i
+              class="fa-solid fa-arrow-right-long group-hover:translate-x-2 transition-transform"></i>
+          </span>
+        </a>
+      </div>
+
+      <div class="w-full h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+
+      <div
+        class="relative z-10 w-[92%] max-w-[1400px] mx-auto py-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 lg:gap-8">
+        <div class="space-y-8">
+          <div class="flex items-center gap-2">
+            <div
+              class="w-10 h-10 rounded-xl bg-[#13ECC8]/10 border border-[#13ECC8]/30 flex items-center justify-center">
+              <span class="text-[#13ECC8] font-black text-lg">M</span>
+            </div>
+            <span class="text-white font-bold text-xl">Mark<span class="text-[#13ECC8]">Dev</span></span>
+          </div>
+          <p class="text-gray-400 text-base leading-relaxed">Empowering global businesses through high-end engineering
+            and future-ready digital growth strategies.</p>
+          <div class="flex items-center gap-4">
+            <a href="#"
+              class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-[#13ECC8] hover:border-[#13ECC8] transition-all duration-300"><i
+                class="fa-brands fa-linkedin-in text-lg"></i></a>
+            <a href="#"
+              class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-[#13ECC8] hover:border-[#13ECC8] transition-all duration-300"><i
+                class="fa-brands fa-instagram text-lg"></i></a>
+            <a href="#"
+              class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-[#13ECC8] hover:border-[#13ECC8] transition-all duration-300"><i
+                class="fa-brands fa-facebook-f text-lg"></i></a>
+          </div>
+        </div>
+
+        <div class="lg:pl-10">
+          <h4 class="text-white font-bold text-lg mb-8 relative inline-block">Services<span
+              class="absolute -bottom-2 left-0 w-8 h-[2px] bg-[#13ECC8]"></span></h4>
+          <ul class="space-y-4">
+            <li><a href="#" class="group text-gray-400 hover:text-white transition-colors flex items-center gap-2"><span
+                  class="w-1.5 h-1.5 rounded-full bg-[#13ECC8] scale-0 group-hover:scale-100 transition-transform"></span>Web
+                Development</a></li>
+            <li><a href="#" class="group text-gray-400 hover:text-white transition-colors flex items-center gap-2"><span
+                  class="w-1.5 h-1.5 rounded-full bg-[#13ECC8] scale-0 group-hover:scale-100 transition-transform"></span>App
+                Development</a></li>
+            <li><a href="#" class="group text-gray-400 hover:text-white transition-colors flex items-center gap-2"><span
+                  class="w-1.5 h-1.5 rounded-full bg-[#13ECC8] scale-0 group-hover:scale-100 transition-transform"></span>Digital
+                Marketing</a></li>
+            <li><a href="#" class="group text-gray-400 hover:text-white transition-colors flex items-center gap-2"><span
+                  class="w-1.5 h-1.5 rounded-full bg-[#13ECC8] scale-0 group-hover:scale-100 transition-transform"></span>UI/UX
+                Design</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:pl-10">
+          <h4 class="text-white font-bold text-lg mb-8 relative inline-block">Explorer<span
+              class="absolute -bottom-2 left-0 w-8 h-[2px] bg-[#13ECC8]"></span></h4>
+          <ul class="space-y-4">
+            <li><a href="#" class="text-gray-400 hover:text-white hover:pl-2 transition-all duration-300">Home</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white hover:pl-2 transition-all duration-300">Case
+                Studies</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white hover:pl-2 transition-all duration-300">About Our
+                Team</a></li>
+            <li><a href="#contact" class="text-gray-400 hover:text-white hover:pl-2 transition-all duration-300">Contact
+                Portal</a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-6">
+          <h4 class="text-white font-bold text-lg mb-2">Join the Innovation</h4>
+          <p class="text-gray-500 text-sm italic">Get latest tech trends & insights from MarkDev.</p>
+          <form id="newsletter-form"
+            class="flex items-center p-1 bg-white/5 border border-white/10 rounded-xl focus-within:border-[#13ECC8]/50 transition-colors">
+            <input id="newsletter-email" type="email" placeholder="Email Address"
+              class="bg-transparent text-white px-4 text-sm focus:outline-none w-full placeholder:text-gray-600">
+            <button type="submit" id="newsletter-btn"
+              class="w-10 h-10 rounded-lg bg-[#13ECC8] text-[#0a1110] flex items-center justify-center hover:bg-white transition-colors cursor-pointer flex-shrink-0">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="relative z-10 w-full border-t border-white/5 py-8">
+        <div class="w-[92%] max-w-[1400px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+          <p class="text-gray-500 text-sm font-medium">© 2025 <span class="text-white">MarkDev Software House</span>.
+            Engineered for Excellence.</p>
+          <div class="flex items-center gap-8 text-xs font-bold uppercase tracking-widest text-gray-600">
+            <a href="#" class="hover:text-[#13ECC8] transition-colors">Terms</a>
+            <a href="#" class="hover:text-[#13ECC8] transition-colors">Privacy</a>
+            <a href="#" class="hover:text-[#13ECC8] transition-colors">Support</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div><!-- /wrapper -->
+
+  <!-- ── SCROLL TO TOP ── -->
+  <button id="scroll-top"
+    class="fixed bottom-28 right-6 w-12 h-12 rounded-full bg-[#13ECC8] text-[#0a1110] flex items-center justify-center shadow-[0_0_20px_rgba(19,236,200,0.4)] opacity-0 translate-y-4 pointer-events-none transition-all duration-300 z-50">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- ── TOAST NOTIFICATION ── -->
+  <div id="toast"
+    class="items-center gap-3 px-5 py-4 rounded-2xl bg-[#0d1f1c] border border-[#13ECC8]/30 shadow-2xl backdrop-blur-xl max-w-[300px]">
+    <div id="toast-icon" class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0"></div>
+    <div>
+      <p id="toast-title" class="text-white font-bold text-sm"></p>
+      <p id="toast-msg" class="text-gray-400 text-xs mt-0.5"></p>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════
+     JAVASCRIPT — ALL FUNCTIONALITY
+════════════════════════════════════════════════════ -->
+  <script>
+    /* ─────────────────────────────────────────
+       UTILITY: Show Toast
+    ───────────────────────────────────────── */
+    function showToast(title, msg, type = 'success') {
+      const toast = document.getElementById('toast');
+      const icon = document.getElementById('toast-icon');
+      const t = document.getElementById('toast-title');
+      const m = document.getElementById('toast-msg');
+
+      t.textContent = title;
+      m.textContent = msg;
+
+      if (type === 'success') {
+        icon.innerHTML = '<i class="fa-solid fa-check text-[#13ECC8]"></i>';
+        icon.className = 'w-8 h-8 rounded-full bg-[#13ECC8]/20 flex items-center justify-center flex-shrink-0';
+      } else {
+        icon.innerHTML = '<i class="fa-solid fa-xmark text-red-400"></i>';
+        icon.className = 'w-8 h-8 rounded-full bg-red-400/20 flex items-center justify-center flex-shrink-0';
+      }
+
+      toast.classList.remove('hide');
+      toast.classList.add('show');
+
+      setTimeout(() => {
+        toast.classList.add('hide');
+        setTimeout(() => toast.classList.remove('show', 'hide'), 400);
+      }, 3500);
+    }
+
+    /* ─────────────────────────────────────────
+       MOBILE MENU TOGGLE
+    ───────────────────────────────────────── */
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('menu-open');
+      mobileMenu.classList.toggle('open');
+    });
+
+    // Close menu when a mobile link is clicked
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('menu-open');
+        mobileMenu.classList.remove('open');
+      });
+    });
+
+    /* ─────────────────────────────────────────
+       HEADER SCROLL EFFECT
+    ───────────────────────────────────────── */
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    /* ─────────────────────────────────────────
+       SCROLL REVEAL
+    ───────────────────────────────────────── */
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    /* ─────────────────────────────────────────
+       COUNTER ANIMATION
+    ───────────────────────────────────────── */
+    let countersDone = false;
+    const statsSection = document.getElementById('stats-section');
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting && !countersDone) {
+        countersDone = true;
+        document.querySelectorAll('.counter').forEach(el => {
+          const target = parseInt(el.dataset.target);
+          const suffix = el.dataset.suffix;
+          const duration = 1800;
+          const step = target / (duration / 16);
+          let current = 0;
+
+          const update = () => {
+            current += step;
+            if (current >= target) {
+              // Display logic: 5000 → "5k+"
+              if (target === 5000) {
+                el.textContent = '5k+';
+              } else {
+                el.textContent = Math.round(target) + suffix;
+              }
+              el.classList.add('counter-pop');
+              setTimeout(() => el.classList.remove('counter-pop'), 400);
+            } else {
+              if (target === 5000) {
+                el.textContent = (current / 1000).toFixed(1) + 'k+';
+              } else {
+                el.textContent = Math.round(current) + suffix;
+              }
+              requestAnimationFrame(update);
+            }
+          };
+          requestAnimationFrame(update);
+        });
+      }
+    }, { threshold: 0.3 });
+
+    if (statsSection) counterObserver.observe(statsSection);
+
+    /* ─────────────────────────────────────────
+       FAQ ACCORDION
+    ───────────────────────────────────────── */
+    document.querySelectorAll('.faq-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const answer = item.querySelector('.faq-answer');
+        const isOpen = item.classList.contains('active');
+
+        // Close all
+        document.querySelectorAll('.faq-item').forEach(i => {
+          i.classList.remove('active');
+          i.querySelector('.faq-answer').classList.remove('open');
+        });
+
+        // Open clicked (if not already open)
+        if (!isOpen) {
+          item.classList.add('active');
+          answer.classList.add('open');
+        }
+      });
+    });
+
+    /* ─────────────────────────────────────────
+       INTEREST TAGS TOGGLE
+    ───────────────────────────────────────── */
+    document.querySelectorAll('.tag-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.classList.toggle('selected');
+      });
+    });
+
+    /* ─────────────────────────────────────────
+       CONTACT FORM VALIDATION + WHATSAPP
+    ───────────────────────────────────────── */
+    const form = document.getElementById('contact-form');
+    const submitBtn = document.getElementById('submit-btn');
+
+    function showError(inputId, show) {
+      const input = document.getElementById(inputId);
+      const err = input?.closest('.space-y-2')?.querySelector('.field-error');
+      if (err) err.classList.toggle('hidden', !show);
+      if (show) {
+        input.style.borderColor = 'rgb(248 113 113 / 0.6)';
+      } else {
+        input.style.borderColor = '';
+      }
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('f-name').value.trim();
+      const email = document.getElementById('f-email').value.trim();
+      const phone = document.getElementById('f-phone').value.trim();
+      const message = document.getElementById('f-message').value.trim();
+      const emailRx = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      let valid = true;
+
+      showError('f-name', !name); if (!name) valid = false;
+      showError('f-email', !emailRx.test(email)); if (!emailRx.test(email)) valid = false;
+      showError('f-phone', !phone); if (!phone) valid = false;
+      showError('f-message', !message); if (!message) valid = false;
+
+      if (!valid) {
+        showToast('Incomplete Form', 'Please fill all required fields.', 'error');
+        return;
+      }
+
+      // Simulate loading state
+      document.getElementById('btn-default').classList.add('hidden');
+      document.getElementById('btn-loading').classList.remove('hidden');
+      submitBtn.disabled = true;
+
+      await new Promise(r => setTimeout(r, 1200)); // realistic delay
+
+      // Collect selected tags
+      const tags = [...document.querySelectorAll('.tag-btn.selected')]
+        .map(b => b.dataset.value).join(', ') || 'Not specified';
+
+      const company = document.getElementById('f-company').value.trim();
+
+      // Build WhatsApp message
+      const waMsg = encodeURIComponent(
+        `*New Project Inquiry — MarkDev*\n\n` +
+        `👤 *Name:* ${name}\n` +
+        `🏢 *Company:* ${company || 'N/A'}\n` +
+        `📧 *Email:* ${email}\n` +
+        `📱 *Phone:* ${phone}\n` +
+        `🎯 *Interested in:* ${tags}\n\n` +
+        `💬 *Project Details:*\n${message}`
+      );
+
+      const waNumber = '923068766365';
+      const waURL = `https://wa.me/${waNumber}?text=${waMsg}`;
+
+      // Reset button
+      document.getElementById('btn-default').classList.remove('hidden');
+      document.getElementById('btn-loading').classList.add('hidden');
+      submitBtn.disabled = false;
+
+      showToast('Opening WhatsApp', 'Your message is ready to send!', 'success');
+
+      setTimeout(() => window.open(waURL, '_blank'), 600);
+    });
+
+    // Real-time clear errors on input
+    ['f-name', 'f-email', 'f-phone', 'f-message'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => showError(id, false));
+    });
+
+    /* ─────────────────────────────────────────
+       NEWSLETTER FORM
+    ───────────────────────────────────────── */
+    document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const emailVal = document.getElementById('newsletter-email').value.trim();
+      const emailRx = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!emailRx.test(emailVal)) {
+        showToast('Invalid Email', 'Please enter a valid email address.', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('newsletter-btn');
+      btn.innerHTML = '<i class="fa-solid fa-check"></i>';
+      btn.classList.add('bg-green-400');
+      document.getElementById('newsletter-email').value = '';
+
+      showToast('Subscribed!', 'You\'re now on the MarkDev insider list.', 'success');
+
+      setTimeout(() => {
+        btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i>';
+        btn.classList.remove('bg-green-400');
+      }, 3000);
+    });
+
+    /* ─────────────────────────────────────────
+       HERO BUTTONS
+    ───────────────────────────────────────── */
+    document.getElementById('hero-cta').addEventListener('click', () => {
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('vision-btn').addEventListener('click', () => {
+      showToast('Our Vision', 'Building the digital future — one product at a time.', 'success');
+    });
+
+    /* ─────────────────────────────────────────
+       LOGIN BUTTON
+    ───────────────────────────────────────── */
+    document.getElementById('login-btn')?.addEventListener('click', () => {
+      showToast('Coming Soon', 'Client portal is launching soon!', 'success');
+    });
+
+    /* ─────────────────────────────────────────
+       SCROLL TO TOP BUTTON
+    ───────────────────────────────────────── */
+    const scrollTopBtn = document.getElementById('scroll-top');
+
+    window.addEventListener('scroll', () => {
+      const show = window.scrollY > 400;
+      scrollTopBtn.style.opacity = show ? '1' : '0';
+      scrollTopBtn.style.transform = show ? 'translateY(0)' : 'translateY(16px)';
+      scrollTopBtn.style.pointerEvents = show ? 'auto' : 'none';
+    });
+
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    /* ─────────────────────────────────────────
+       CURSOR GLOW (Desktop only)
+    ───────────────────────────────────────── */
+    if (window.innerWidth > 1024) {
+      const glow = document.createElement('div');
+      glow.style.cssText = `
+    position:fixed; top:0; left:0; width:300px; height:300px;
+    background:radial-gradient(circle, rgba(19,236,200,0.06) 0%, transparent 70%);
+    border-radius:50%; pointer-events:none; z-index:9998;
+    transform:translate(-50%,-50%); transition:transform 0.1s ease;
+  `;
+      document.body.appendChild(glow);
+
+      document.addEventListener('mousemove', (e) => {
+        glow.style.left = e.clientX + 'px';
+        glow.style.top = e.clientY + 'px';
+      });
+    }
+
+    /* ─────────────────────────────────────────
+       FEATURE CARDS — Click Ripple
+    ───────────────────────────────────────── */
+    document.querySelectorAll('.feature-card').forEach(card => {
+      card.addEventListener('click', function (e) {
+        const ripple = document.createElement('span');
+        const rect = this.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        ripple.style.cssText = `
+      position:absolute; border-radius:50%; transform:scale(0);
+      animation:ripple-anim 0.5s linear;
+      background:rgba(19,236,200,0.15);
+      width:${size}px; height:${size}px;
+      left:${e.clientX - rect.left - size / 2}px;
+      top:${e.clientY - rect.top - size / 2}px;
+      pointer-events:none;
+    `;
+        this.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 600);
+      });
+    });
+
+    // Ripple keyframe
+    const style = document.createElement('style');
+    style.textContent = `@keyframes ripple-anim { to { transform:scale(2.5); opacity:0; } }`;
+    document.head.appendChild(style);
+
+  </script>
+</body>
+
+</html>
